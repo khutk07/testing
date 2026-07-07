@@ -36,3 +36,130 @@
     transform: rotate(360deg);
   }
 }
+
+/* --- SPLIT HEADER SYSTEM --- */
+
+/* Top row accent ribbon */
+.eva-header-top-banner {
+  width: 100%;
+  height: 32px;
+  background-color: var(--eva-navy); /* Precise corporate dark blue from screenshot */
+  box-sizing: border-box;
+}
+
+/* Bottom main logo navigation strip */
+.eva-header-main-nav {
+  width: 100%;
+  height: 48px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--eva-navy);
+  box-sizing: border-box;
+}
+
+/* Image logo block dimensions and properties */
+.eva-header-logo-container {
+  font-family: var(--font-eva);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--eva-welcome-blue); /* #0066F5 branding link blue */
+  letter-spacing: -0.01em;
+}
+
+/* Circular profile container coordinates and bounds */
+/* --- PROFILE AVATAR ELEMENT EXTRACTION --- */
+.eva-header-profile-avatar {
+  box-sizing: border-box;
+  width: 34px;                  /* Exact metric from tooltip */
+  height: 34px;                 /* Exact metric from tooltip */
+  border-radius: 50%;
+  border: 1px solid var(--eva-text-black);
+  /* Text and Typography specs exactly as inspected */
+  font-family: 'Enterprise Sans VF', Arial, sans-serif;
+  font-size: 14px;
+  color: #000000;
+  font-weight: 400;             /* Standard rendering matching screenshot baseline */
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* --- COLLAPSIBLE SIDEBAR ENGINE --- */
+
+.eva-sidebar {
+  background-color: #ffffff;
+  border-right: 1px solid var(--eva-border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  user-select: none;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eva-sidebar.expanded {
+  width: 260px;
+}
+
+.eva-sidebar.collapsed {
+  width: 56px;
+}
+
+/* Sidebar Navigation Items */
+.eva-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-eva);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.eva-sidebar.expanded .eva-nav-item {
+  padding: 8px 14px;
+  gap: 10px;
+  border-radius: 6px;
+}
+
+.eva-sidebar.collapsed .eva-nav-item {
+  padding: 10px 0;
+  justify-content: center;
+  border-radius: 0px;
+}
+
+.eva-nav-item.active {
+  background-color: #f0f7ff;
+  color: var(--eva-welcome-blue);
+  font-weight: 500;
+}
+
+.eva-nav-item.inactive {
+  color: var(--eva-text-dark);
+}
+
+.eva-nav-item.inactive:hover {
+  background-color: var(--eva-bg-light);
+  color: #000000;
+}
+
+/* Vertical Toggle Button Area */
+.eva-sidebar-toggle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--eva-text-dark);
+}
+.eva-sidebar-toggle-btn:hover {
+  background-color: var(--eva-bg-light);
+}

@@ -1,13 +1,157 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Exact Colors from Screenshots */
+    --eva-navy: #002060;           /* Top banner background[cite: 1] */
+    --eva-welcome-blue: #0066F5;   /* span.welcomeuser text color[cite: 1] */
+    --eva-text-black: #000000;     /* span.greetingIntro header text color[cite: 1] */
+    --eva-text-dark: #4d4d4f;      /* Paragraph / metadata text color[cite: 1] */
+    --eva-tile-blue: #0C5588;      /* Link tiles text outline color[cite: 1] */
+    --eva-border: #dadce0;         /* Gray border color[cite: 1] */
+    --eva-bubble-user: #f5f5f5;    /* User chat bubble background fill[cite: 1] */
+    --eva-bg-light: #f9fafb;       /* Surface variance background[cite: 1] */
+    
+    /* Font Stack[cite: 1] */
+    --font-eva: 'Enterprise Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-eva);
+    color: var(--eva-text-dark);
+    background-color: #ffffff;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* --- HEADER ENGINE CLASS MATRIX --- */
+.eva-header-container {
+  width: 100%;
+  height: 52px;
+  background-color: var(--eva-navy);
+  border-bottom: 1px solid var(--eva-border);
+  box-sizing: border-box;
+}
+
+.eva-header-icon-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background-color: var(--eva-tile-blue);
+}
+
+.eva-header-brand-text {
+  font-family: var(--font-eva);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.eva-header-status-text {
+  font-family: var(--font-eva);
+  font-size: 12px;
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+.eva-header-avatar-dot {
+  width: 34px;
+  height: 34px;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-eva);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --- CONTENT MATRIX SELECTORS --- */
+.welcomeuser {
+  font-family: var(--font-eva);
+  font-size: clamp(24px, 5vw, 42px);
+  font-weight: 700;
+  color: var(--eva-welcome-blue);
+  margin-bottom: clamp(4px, 1vw, 10px);
+  line-height: 1.2;
+}
+
+.greetingIntro {
+  font-family: var(--font-eva);
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--eva-text-black);
+  line-height: 1.2;
+}
+
+.tile {
+  box-sizing: border-box;
+  width: 200px;
+  height: 70px;
+  background-color: #ffffff;
+  border: 1px solid var(--eva-border);
+  border-radius: 8px;
+  font-family: var(--font-eva);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--eva-tile-blue);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tile:hover {
+  background-color: var(--eva-bg-light);
+  border-color: #b0b3b8;
+}
+
+.user-bubble {
+  box-sizing: border-box;
+  width: 164.52px;
+  height: 45.19px;
+  background-color: var(--eva-bubble-user);
+  border-radius: 12px 12px 2px 12px;
+  padding: 12px 16px;
+  font-family: var(--font-eva);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--eva-text-black);
+  display: inline-flex;
+  align-items: center;
+}
+
+.input-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 727.44px;
+  height: 98px;
+  background-color: #ffffff;
+  border: 1px solid var(--eva-border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.eva-footer-text {
+  font-family: var(--font-eva);
+  font-size: 10px;
+  color: var(--eva-text-dark);
+  margin-top: -3px;
+  padding-bottom: 10px;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-bounce-slow {
+  animation: bounce 1s infinite ease-in-out;
 }

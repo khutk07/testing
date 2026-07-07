@@ -1,0 +1,74 @@
+[
+  {
+    "id": "m1",
+    "sender": "agent",
+    "text": "To generate your Job Description, please start by entering your Job Code (e.g. APC522, APC381) or type \"Manual\" to skip.",
+    "phaseTransition": "JOBCODE"
+  },
+  {
+    "id": "u1",
+    "sender": "user",
+    "text": "APC381"
+  },
+  {
+    "id": "m2",
+    "sender": "agent",
+    "text": "Job Code APC381 verified. Resolved title as \"Data Engineering Analyst\". What is the target location (City, Country) for this position?",
+    "phaseTransition": "JOBLOC"
+  },
+  {
+    "id": "u2",
+    "sender": "user",
+    "text": "Bengaluru, India"
+  },
+  {
+    "id": "m3",
+    "sender": "agent",
+    "text": "Got it. Now, please provide the essential must-have technical skills separated by commas.",
+    "phaseTransition": "JOBSKILLS"
+  },
+  {
+    "id": "u3",
+    "sender": "user",
+    "text": "Python, SQL, Apache Spark, Airflow"
+  },
+  {
+    "id": "m4",
+    "sender": "agent",
+    "text": "Would you like to include a specific paragraph describing the team? Type your description now, or type \"No\" to bypass.",
+    "phaseTransition": "TEAMDESC"
+  },
+  {
+    "id": "u4",
+    "sender": "user",
+    "text": "No"
+  },
+  {
+    "id": "m5",
+    "sender": "agent",
+    "text": "The structural data arrays have generated seamlessly. Please look over the Rationale Trace maps below:",
+    "phaseTransition": "REVIEWING",
+    "simulateSteps": [
+      "Connecting to Taleo & JD Repository...",
+      "Scanning historical internal job taxonomy structures...",
+      "Evaluating candidate matching scores against market telemetry..."
+    ],
+    "attachedType": "draft"
+  },
+  {
+    "id": "u5",
+    "sender": "user",
+    "text": "Approve"
+  },
+  {
+    "id": "m6",
+    "sender": "agent",
+    "text": "Approval registration logged successfully. Your configured file download segment is ready.",
+    "phaseTransition": "FINISHED",
+    "simulateSteps": [
+      "Registering approved structure schemas...",
+      "Compiling asset definitions into download binary wrappers..."
+    ],
+    "attachedType": "final"
+  }
+]
